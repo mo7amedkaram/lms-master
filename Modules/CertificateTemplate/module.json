@@ -1,0 +1,11 @@
+{
+    "name": "CertificateTemplate",
+    "alias": "certificatetemplate",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\CertificateTemplate\\Providers\\CertificateTemplateServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,6 @@
+{
+    "CertificateTemplate": true,
+    "Student": true,
+    "ExternalCourse": true,
+    "Governorate": true
+}

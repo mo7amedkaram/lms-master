@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/externalcourse",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\ExternalCourse\\": "app/",
+            "Modules\\ExternalCourse\\Database\\Factories\\": "database/factories/",
+            "Modules\\ExternalCourse\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\ExternalCourse\\Tests\\": "tests/"
+        }
+    }
+}

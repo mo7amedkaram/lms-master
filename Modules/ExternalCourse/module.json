@@ -1,0 +1,11 @@
+{
+    "name": "ExternalCourse",
+    "alias": "externalcourse",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\ExternalCourse\\Providers\\ExternalCourseServiceProvider"
+    ],
+    "files": []
+}

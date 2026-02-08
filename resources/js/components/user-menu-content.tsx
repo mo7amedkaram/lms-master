@@ -1,0 +1,108 @@
+import {
+    DropdownMenuGroup,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+} from '@/components/ui/dropdown-menu';
+import { UserInfo } from '@/components/user-info';
+import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
+import { logout } from '@/routes';
+import { edit } from '@/routes/profile';
+import { type SharedData, type User } from '@/types';
+import { Link, router, usePage } from '@inertiajs/react';
+import { Globe, LogOut, Settings } from 'lucide-react';
+
+interface UserMenuContentProps {
+    user: User;
+}
+
+export function UserMenuContent({ user }: UserMenuContentProps) {
+    const cleanup = useMobileNavigation();
+    const page = usePage<SharedData>();
+    const currentLocale = page.props.locale || 'en';
+
+    const handleLogout = () => {
+        cleanup();
+        router.flushAll();
+    };
+
+    const switchLanguage = () => {
+        const url = new URL(window.location.href);
+        const pathname = url.pathname;
+
+        // Remove existing locale from path
+        let newPath = pathname;
+        if (newPath.startsWith('/en')) {
+            newPath = newPath.replace(/^\/en/, '');
+        } else if (newPath.startsWith('/ar')) {
+            newPath = newPath.replace(/^\/ar/, '');
+        }
+
+        // Add new locale (switch to the opposite)
+        const newLocale = currentLocale === 'en' ? 'ar' : 'en';
+        if (newLocale === 'en') {
+            newPath = '/en' + newPath;
+        } else {
+            newPath = '/ar' + newPath;
+        }
+
+        // Handle empty path
+        if (newPath === '') {
+            newPath = '/';
+        }
+
+        // Ensure no double slashes
+        newPath = newPath.replace(/\/+/g, '/');
+
+        url.pathname = newPath;
+        window.location.href = url.toString();
+    };
+
+    return (
+        <>
+            <DropdownMenuLabel className="p-0 font-normal">
+                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                    <UserInfo user={user} showEmail={true} />
+                </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+                <DropdownMenuItem asChild>
+                    <Link
+                        className="block w-full"
+                        href={edit()}
+                        as="button"
+                        prefetch
+                        onClick={cleanup}
+                    >
+                        <Settings className="mr-2" />
+                        Settings
+                    </Link>
+                </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+                <button
+                    className="block w-full cursor-pointer"
+                    onClick={switchLanguage}
+                >
+                    <Globe className="mr-2" />
+                    {currentLocale === 'ar' ? 'English' : 'العربية'}
+                </button>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+                <Link
+                    className="block w-full"
+                    href={logout()}
+                    as="button"
+                    onClick={handleLogout}
+                    data-test="logout-button"
+                >
+                    <LogOut className="mr-2" />
+                    Log out
+                </Link>
+            </DropdownMenuItem>
+        </>
+    );
+}

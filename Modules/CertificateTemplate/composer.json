@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/certificatetemplate",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\CertificateTemplate\\": "app/",
+            "Modules\\CertificateTemplate\\Database\\Factories\\": "database/factories/",
+            "Modules\\CertificateTemplate\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\CertificateTemplate\\Tests\\": "tests/"
+        }
+    }
+}
